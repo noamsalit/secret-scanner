@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  scanner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aws-secret-scanner:latest
+    container_name: aws-secret-scanner
+    
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    
+    volumes:
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./checkpoints:/app/checkpoints
+      - ./config.example.yaml:/app/config/scan.yaml:ro
+    
+    command: >
+      scan
+      --repo-url https://github.com/user/repository.git
+      --branch main
+      --num-commits 10
+      --output /app/output/results.json
+      --format json
+      --log-dir /app/logs
+      --checkpoint /app/checkpoints/scan_state.json
+      --log-level INFO
+      --console-log-level WARNING
+    
+    user: "1000:1000"
+    
+    restart: "no"
+
+  scanner-with-config:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aws-secret-scanner:latest
+    container_name: aws-secret-scanner-config
+    
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    
+    volumes:
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./checkpoints:/app/checkpoints
+      - ./config.example.yaml:/app/config/scan.yaml:ro
+    
+    command: >
+      scan
+      --config /app/config/scan.yaml
+      --output /app/output/results.json
+      --format json
+    
+    user: "1000:1000"
+    
+    restart: "no"
+    
+    profiles:
+      - config
+

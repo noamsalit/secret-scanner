@@ -1,0 +1,6 @@
+repo_url: https://github.com/user/repository.git
+branch: main
+num_commits: 10
+github_token: ghp_your_token_here
+checkpoint_file: /tmp/scan_checkpoint.json
+

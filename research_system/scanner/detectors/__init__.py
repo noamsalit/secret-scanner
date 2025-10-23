@@ -1,0 +1,2 @@
+"""Secret detector implementations."""
+
